@@ -1,0 +1,153 @@
+/* ===== 8BIT BLACK & WHITE CLICKER STYLE ===== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #000;
+    color: #fff;
+    font-family: 'Press Start 2P', monospace;
+    text-align: center;
+    padding: 60px 20px;
+    font-size: 14px;
+    line-height: 1.8;
+    animation: flicker 0.25s infinite;
+}
+
+/* CRT scanlines */
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background: repeating-linear-gradient(
+        to bottom,
+        rgba(255,255,255,0.04),
+        rgba(255,255,255,0.04) 2px,
+        transparent 2px,
+        transparent 4px
+    );
+}
+
+/* Заголовок */
+h1 {
+    font-size: 18px;
+    margin-bottom: 60px;
+    letter-spacing: 3px;
+    border: 4px solid #fff;
+    padding: 20px;
+    display: inline-block;
+}
+
+/* Кнопка */
+button {
+    background: #fff;
+    color: #000;
+    border: 4px solid #fff;
+    padding: 20px 30px;
+    font-family: inherit;
+    font-size: 12px;
+    cursor: pointer;
+    margin-bottom: 40px;
+    transition: 0.1s;
+}
+
+button:hover {
+    background: #000;
+    color: #fff;
+    box-shadow: 0 0 0 4px #fff;
+}
+
+button:active {
+    transform: translate(3px, 3px);
+}
+
+/* Счётчик */
+#counter {
+    margin-bottom: 60px;
+    border: 4px solid #fff;
+    padding: 20px;
+    display: inline-block;
+}
+
+/* Кнопка BACK */
+a {
+    display: inline-block;
+    color: #000;
+    background: #fff;
+    padding: 15px 25px;
+    text-decoration: none;
+    border: 4px solid #fff;
+    transition: 0.1s;
+}
+
+a:hover {
+    background: #000;
+    color: #fff;
+}
+
+.element {
+  margin-bottom: 20px; /* Отступ снизу */
+  margin-left: 15px; /* Отступ слева */
+  /* или сокращенно: margin: 10px 20px 10px 20px; (top right bottom left) */
+}
+
+/* Лёгкое мерцание */
+@keyframes flicker {
+    0% { opacity: 0.98; }
+    50% { opacity: 1; }
+    100% { opacity: 0.99; }
+}
+
+/* ===== INPUT STYLE ===== */
+
+input[type="number"] {
+    background: #000;
+    color: #fff;
+    border: 4px solid #fff;
+    padding: 15px;
+    font-family: inherit;
+    font-size: 12px;
+    text-align: center;
+    margin-bottom: 30px;
+    width: 200px;
+}
+
+input[type="number"]:focus {
+    outline: none;
+    background: #111;
+}
+
+/* ===== RESULT BOX ===== */
+
+#result {
+    border: 4px solid #fff;
+    padding: 20px;
+    display: inline-block;
+    margin-bottom: 40px;
+}
+
+/* ===== HEALTH DISPLAY ===== */
+
+#health {
+    border: 4px solid #fff;
+    padding: 15px;
+    display: inline-block;
+    margin-bottom: 30px;
+}
+
+/* ===== WIN / LOSE EFFECT ===== */
+
+.win {
+    background: #fff;
+    color: #000;
+}
+
+.lose {
+    border-color: #fff;
+    background: #000;
+    animation: flicker 0.05s infinite;
+}
